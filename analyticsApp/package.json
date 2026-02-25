@@ -1,0 +1,118 @@
+{
+  "name": "analyticsApp",
+  "version": "0.0.1",
+  "private": true,
+  "nx": {
+    "name": "analyticsApp",
+    "sourceRoot": "analyticsApp/src",
+    "targets": {
+      "build": {
+        "executor": "@nx/webpack:webpack",
+        "outputs": [
+          "{options.outputPath}"
+        ],
+        "defaultConfiguration": "production",
+        "options": {
+          "compiler": "babel",
+          "outputPath": "analyticsApp/dist",
+          "index": "analyticsApp/src/index.html",
+          "baseHref": "/",
+          "main": "analyticsApp/src/main.ts",
+          "tsConfig": "analyticsApp/tsconfig.app.json",
+          "assets": [
+            "analyticsApp/src/favicon.ico",
+            "analyticsApp/src/assets"
+          ],
+          "styles": [
+            "analyticsApp/src/styles.css"
+          ],
+          "scripts": [],
+          "webpackConfig": "analyticsApp/webpack.config.ts"
+        },
+        "configurations": {
+          "development": {
+            "extractLicenses": false,
+            "optimization": false,
+            "sourceMap": true,
+            "vendorChunk": true
+          },
+          "production": {
+            "fileReplacements": [
+              {
+                "replace": "analyticsApp/src/environments/environment.ts",
+                "with": "analyticsApp/src/environments/environment.prod.ts"
+              }
+            ],
+            "optimization": true,
+            "outputHashing": "all",
+            "sourceMap": false,
+            "namedChunks": false,
+            "extractLicenses": true,
+            "vendorChunk": false
+          }
+        },
+        "dependsOn": [
+          "^build",
+          "typecheck"
+        ]
+      },
+      "serve": {
+        "executor": "@nx/react:module-federation-dev-server",
+        "defaultConfiguration": "development",
+        "options": {
+          "buildTarget": "analyticsApp:build",
+          "hmr": true,
+          "port": 4202
+        },
+        "configurations": {
+          "development": {
+            "buildTarget": "analyticsApp:build:development"
+          },
+          "production": {
+            "buildTarget": "analyticsApp:build:production",
+            "hmr": false
+          }
+        },
+        "dependsOn": [
+          "typecheck"
+        ]
+      },
+      "lint": {
+        "executor": "@nx/eslint:lint"
+      },
+      "serve-static": {
+        "executor": "@nx/react:module-federation-static-server",
+        "defaultConfiguration": "production",
+        "options": {
+          "serveTarget": "analyticsApp:serve"
+        },
+        "configurations": {
+          "development": {
+            "serveTarget": "analyticsApp:serve:development"
+          },
+          "production": {
+            "serveTarget": "analyticsApp:serve:production"
+          }
+        }
+      },
+      "test": {
+        "executor": "@nx/jest:jest",
+        "outputs": [
+          "{projectRoot}/test-output/jest/coverage"
+        ],
+        "options": {
+          "jestConfig": "analyticsApp/jest.config.cts"
+        }
+      }
+    }
+  },
+  "exports": {
+    "./Module": {
+      "@nx-cloud/source": "./src/remote-entry.ts",
+      "types": "./src/remote-entry.ts",
+      "import": "./src/remote-entry.ts",
+      "default": "./src/remote-entry.ts"
+    }
+  },
+  "types": "./src/remote-entry.ts"
+}

@@ -1,0 +1,113 @@
+{
+  "name": "platformHost",
+  "version": "0.0.1",
+  "private": true,
+  "nx": {
+    "name": "platformHost",
+    "sourceRoot": "platformHost/src",
+    "targets": {
+      "build": {
+        "executor": "@nx/webpack:webpack",
+        "outputs": [
+          "{options.outputPath}"
+        ],
+        "defaultConfiguration": "production",
+        "options": {
+          "compiler": "babel",
+          "outputPath": "platformHost/dist",
+          "index": "platformHost/src/index.html",
+          "baseHref": "/",
+          "main": "platformHost/src/main.ts",
+          "tsConfig": "platformHost/tsconfig.app.json",
+          "assets": [
+            "platformHost/src/favicon.ico",
+            "platformHost/src/assets"
+          ],
+          "styles": [
+            "platformHost/src/styles.css"
+          ],
+          "scripts": [],
+          "webpackConfig": "platformHost/webpack.config.ts"
+        },
+        "configurations": {
+          "development": {
+            "extractLicenses": false,
+            "optimization": false,
+            "sourceMap": true,
+            "vendorChunk": true
+          },
+          "production": {
+            "fileReplacements": [
+              {
+                "replace": "platformHost/src/environments/environment.ts",
+                "with": "platformHost/src/environments/environment.prod.ts"
+              }
+            ],
+            "optimization": true,
+            "outputHashing": "all",
+            "sourceMap": false,
+            "namedChunks": false,
+            "extractLicenses": true,
+            "vendorChunk": false
+          }
+        },
+        "dependsOn": [
+          "^build",
+          "typecheck"
+        ]
+      },
+      "serve": {
+        "executor": "@nx/react:module-federation-dev-server",
+        "defaultConfiguration": "development",
+        "options": {
+          "buildTarget": "platformHost:build",
+          "hmr": true,
+          "port": 4200
+        },
+        "configurations": {
+          "development": {
+            "buildTarget": "platformHost:build:development"
+          },
+          "production": {
+            "buildTarget": "platformHost:build:production",
+            "hmr": false
+          }
+        },
+        "dependsOn": [
+          "typecheck"
+        ]
+      },
+      "lint": {
+        "executor": "@nx/eslint:lint"
+      },
+      "serve-static": {
+        "executor": "@nx/react:module-federation-static-server",
+        "defaultConfiguration": "production",
+        "options": {
+          "serveTarget": "platformHost:serve"
+        },
+        "configurations": {
+          "development": {
+            "serveTarget": "platformHost:serve:development"
+          },
+          "production": {
+            "serveTarget": "platformHost:serve:production"
+          }
+        }
+      },
+      "test": {
+        "executor": "@nx/jest:jest",
+        "outputs": [
+          "{projectRoot}/test-output/jest/coverage"
+        ],
+        "options": {
+          "jestConfig": "platformHost/jest.config.cts"
+        }
+      }
+    }
+  },
+  "devDependencies": {
+    "identityApp": "*",
+    "analyticsApp": "*"
+  }
+}

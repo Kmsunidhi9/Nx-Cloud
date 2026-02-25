@@ -1,0 +1,25 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compileOnSave": false,
+  "files": [],
+  "references": [
+    {
+      "path": "./platformHost-e2e"
+    },
+    {
+      "path": "./platformHost"
+    },
+    {
+      "path": "./identityApp-e2e"
+    },
+    {
+      "path": "./identityApp"
+    },
+    {
+      "path": "./analyticsApp-e2e"
+    },
+    {
+      "path": "./analyticsApp"
+    }
+  ]
+}
